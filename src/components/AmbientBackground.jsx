@@ -1,35 +1,15 @@
-import React from 'react';
+// Gradients, not CSS blur: live blurs would compete with gesture detection for the GPU.
+const glow = (rgb, strength) => ({
+  background: `radial-gradient(closest-side, rgb(${rgb} / ${strength}), rgb(${rgb} / ${strength * 0.55}) 45%, rgb(${rgb} / 0))`,
+});
 
+/** Soft drifting glows behind every screen. */
 export default function AmbientBackground() {
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden">
-      {/* Large teal glow — upper left */}
-      <div
-        className="absolute -top-32 -left-32
-          w-[650px] h-[650px] rounded-full
-          bg-teal-300/50 blur-[100px]"
-      />
-
-      {/* Blue glow — upper right */}
-      <div
-        className="absolute top-10 -right-32
-          w-[550px] h-[550px] rounded-full
-          bg-sky-300/45 blur-[100px]"
-      />
-
-      {/* Emerald glow — bottom center */}
-      <div
-        className="absolute -bottom-64 left-[20%]
-          w-[700px] h-[550px] rounded-full
-          bg-emerald-300/40 blur-[110px]"
-      />
-
-      {/* Subtle central tint */}
-      <div
-        className="absolute inset-0
-          bg-gradient-to-b from-white/10
-          via-transparent to-teal-50/60"
-      />
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div className="animate-drift absolute -left-[22rem] -top-[26rem] h-[70rem] w-[70rem]" style={glow('94 234 212', 0.65)} />
+      <div className="animate-drift absolute -right-[20rem] -top-[10rem] h-[62rem] w-[62rem] [animation-delay:-6s]" style={glow('125 211 252', 0.6)} />
+      <div className="animate-drift absolute -bottom-[34rem] left-[18%] h-[62rem] w-[76rem] [animation-delay:-12s]" style={glow('110 231 183', 0.5)} />
     </div>
   );
 }
