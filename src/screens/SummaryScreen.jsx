@@ -2,13 +2,14 @@ import React, { useState, useMemo } from 'react';
 import { Ruler, Weight, Thermometer, Activity, CheckCircle2, AlertCircle, HeartPulse, QrCode, X } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { formatSensorResult } from '../services/sensorService';
+import { useEncryptedVitals } from '../hooks/useEncryptedVitals';
 
 export default function SummaryScreen({ measurements, onNext }) {
 
   const [showQR, setShowQR] = useState(false);
 
   // Build the VISTRA_VITALS JSON payload from current measurements
-  const qrPayload = useMemo(() => {
+  const qrJson = useMemo(() => {
     const payload = {
       type: 'VISTRA_VITALS',
       version: '1.0',
@@ -33,6 +34,9 @@ export default function SummaryScreen({ measurements, onNext }) {
     };
     return JSON.stringify(payload);
   }, [measurements]);
+
+  // Encrypt the JSON for the QR code
+  const { payload: qrPayload, failed: qrFailed } = useEncryptedVitals(qrJson);
 
   // Helpers
   const heightVal = measurements.height?.heightCm;
@@ -257,18 +261,24 @@ export default function SummaryScreen({ measurements, onNext }) {
             </div>
             <p className="text-slate-500 mb-8">Scan this QR code to save your results on your phone.</p>
 
-            <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
-              <QRCodeSVG
-                value={qrPayload}
-                size={256}
-                level="M"
-                fgColor="#0f172a"
-                bgColor="#ffffff"
-              />
+            <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-center" style={{ width: 288, height: 288 }}>
+              {qrPayload ? (
+                <QRCodeSVG
+                  value={qrPayload}
+                  size={256}
+                  level="M"
+                  fgColor="#0f172a"
+                  bgColor="#ffffff"
+                />
+              ) : (
+                <p className={`text-sm font-medium px-4 ${qrFailed ? 'text-red-600' : 'text-slate-500'}`}>
+                  {qrFailed ? 'Could not create the QR code. Please ask the clinic staff for help.' : 'Preparing QR code...'}
+                </p>
+              )}
             </div>
 
             <p className="text-xs text-slate-400 mt-6 max-w-xs">
-              The QR code contains your measurement data as JSON text. No data is sent to any server.
+              The QR code contains your measurement data, encrypted for the Vistra app. No data is sent to any server.
             </p>
 
             <button

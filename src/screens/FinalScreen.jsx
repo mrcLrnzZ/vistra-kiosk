@@ -6,6 +6,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
+import { useEncryptedVitals } from '../hooks/useEncryptedVitals';
 
 const SESSION_SECONDS = 300;
 const WARNING_SECONDS = 60;
@@ -82,7 +83,7 @@ export default function FinalScreen({ onRestart, measurements }) {
   }, []);
 
   // Same VISTRA_VITALS payload used in SummaryScreen (unchanged)
-  const qrPayload = useMemo(() => {
+  const qrJson = useMemo(() => {
     const m = measurements || {};
     const payload = {
       type: 'VISTRA_VITALS',
@@ -104,6 +105,9 @@ export default function FinalScreen({ onRestart, measurements }) {
     };
     return JSON.stringify(payload);
   }, [measurements]);
+
+  // Encrypt the JSON for the QR code
+  const { payload: qrPayload, failed: qrFailed } = useEncryptedVitals(qrJson);
 
   const isWarning = secondsLeft <= WARNING_SECONDS;
   const isUrgent = secondsLeft <= URGENT_SECONDS;
@@ -233,16 +237,24 @@ export default function FinalScreen({ onRestart, measurements }) {
               className="absolute bg-white rounded-3xl border border-emerald-100 shadow-xl shadow-emerald-900/10"
               style={{ inset: '17%', padding: '4%' }}
             >
-              <QRCodeSVG
-                value={qrPayload}
-                size={256}
-                level="M"
-                fgColor="#0f172a"
-                bgColor="#ffffff"
-                role="img"
-                aria-label="QR code containing your vital-sign results. Scan it with your phone."
-                style={{ display: 'block', width: '100%', height: '100%' }}
-              />
+              {qrPayload ? (
+                <QRCodeSVG
+                  value={qrPayload}
+                  size={256}
+                  level="M"
+                  fgColor="#0f172a"
+                  bgColor="#ffffff"
+                  role="img"
+                  aria-label="QR code containing your encrypted vital-sign results. Scan it with the Vistra app."
+                  style={{ display: 'block', width: '100%', height: '100%' }}
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-center p-4">
+                  <p className={`text-sm font-medium ${qrFailed ? 'text-red-600' : 'text-slate-500'}`}>
+                    {qrFailed ? 'Could not create the QR code. Please ask the clinic staff for help.' : 'Preparing QR code...'}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
 

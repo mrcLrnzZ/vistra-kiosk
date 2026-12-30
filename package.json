@@ -8,17 +8,20 @@
     "server": "npm --prefix server start",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:vitals": "node --test tests/vitalsCrypto.test.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^0.10.35",
     "@supabase/supabase-js": "^2.112.4",
     "clsx": "^2.1.1",
     "context-mode": "^1.0.169",
+    "dotenv": "^18.0.10",
     "lucide-react": "^1.24.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
+    "serialport": "^13.0.0",
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
