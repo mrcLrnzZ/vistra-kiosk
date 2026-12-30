@@ -12,10 +12,10 @@
     "semantic_hash": "83d6a572a10bb4ca1f6285ee36d30c77"
   },
   "package.json": {
-    "mtime": 1793052410.751807,
-    "seen": 1793059921.8471394,
-    "ast_hash": "fb6598f1604d9ee995b909c23c271f66",
-    "semantic_hash": "fb6598f1604d9ee995b909c23c271f66"
+    "mtime": 1798641172.260657,
+    "seen": 1798641856.3101978,
+    "ast_hash": "b264ef1a4b52e3147c57c746267f22f6",
+    "semantic_hash": ""
   },
   "postcss.config.js": {
     "mtime": 1783942606.327266,
@@ -24,10 +24,10 @@
     "semantic_hash": "ef3ba2a81ba19f8ea5ddf625521e96f0"
   },
   "server/index.js": {
-    "mtime": 1788368653.4528718,
-    "seen": 1793059921.8471673,
-    "ast_hash": "8ee7ddb30bc841583f86f54ef8e041ac",
-    "semantic_hash": "8ee7ddb30bc841583f86f54ef8e041ac"
+    "mtime": 1798641031.455123,
+    "seen": 1798641856.3102198,
+    "ast_hash": "600d8e7986240315a734dbcf94840284",
+    "semantic_hash": ""
   },
   "server/package.json": {
     "mtime": 1788368616.7743635,
@@ -36,46 +36,16 @@
     "semantic_hash": "4bc3fe0d075a07e19bd13dc3bc5a477b"
   },
   "src/App.jsx": {
-    "mtime": 1788372567.9502995,
-    "seen": 1793059921.8471768,
-    "ast_hash": "a45ca460d9b6931094a63390669d099d",
-    "semantic_hash": "a45ca460d9b6931094a63390669d099d"
-  },
-  "src/components/GestureCamera.jsx": {
-    "mtime": 1788230951.214045,
-    "seen": 1793059921.8471813,
-    "ast_hash": "4bccde9a2400f8502e7d2bd936875219",
-    "semantic_hash": "4bccde9a2400f8502e7d2bd936875219"
-  },
-  "src/components/GestureIndicator.jsx": {
-    "mtime": 1788230845.208891,
-    "seen": 1793059921.847185,
-    "ast_hash": "e44a8914198cf0b89bbdbdecaa6dee59",
-    "semantic_hash": "e44a8914198cf0b89bbdbdecaa6dee59"
+    "mtime": 1798642639.889152,
+    "seen": 1798642735.9908283,
+    "ast_hash": "f85bc955766bbbe0f2b46884b757ca3f",
+    "semantic_hash": ""
   },
   "src/components/GestureTutorial.jsx": {
-    "mtime": 1784702997.4199767,
-    "seen": 1793059921.847189,
-    "ast_hash": "b590dee45b86997a569ae3d0fa45be6c",
-    "semantic_hash": "b590dee45b86997a569ae3d0fa45be6c"
-  },
-  "src/components/SensorInstructionModal.jsx": {
-    "mtime": 1786775952.115698,
-    "seen": 1793059921.847193,
-    "ast_hash": "e1f18fb39bf6a8670afea81343d3ceba",
-    "semantic_hash": "e1f18fb39bf6a8670afea81343d3ceba"
-  },
-  "src/components/SensorMeasuring.jsx": {
-    "mtime": 1788369309.8275075,
-    "seen": 1793059921.8471982,
-    "ast_hash": "2fd02702aa1b1c5f568e19eb4dd556e3",
-    "semantic_hash": "2fd02702aa1b1c5f568e19eb4dd556e3"
-  },
-  "src/components/SensorResult.jsx": {
-    "mtime": 1788369352.931471,
-    "seen": 1793059921.8472025,
-    "ast_hash": "dff832cb7292f18cc0b990aad379f892",
-    "semantic_hash": "dff832cb7292f18cc0b990aad379f892"
+    "mtime": 1798642639.918311,
+    "seen": 1798642735.9908364,
+    "ast_hash": "679b87ef2351bcf9801cf63cd80ebf1d",
+    "semantic_hash": ""
   },
   "src/main.jsx": {
     "mtime": 1783942020.72209,
@@ -83,47 +53,35 @@
     "ast_hash": "e13723e2574429d9a6d849727e3ff695",
     "semantic_hash": "e13723e2574429d9a6d849727e3ff695"
   },
-  "src/screens/AccountChoiceScreen.jsx": {
-    "mtime": 1786777938.0202038,
-    "seen": 1793059921.8472111,
-    "ast_hash": "0577cb5c582603cf06e84dba23bf0759",
-    "semantic_hash": "0577cb5c582603cf06e84dba23bf0759"
-  },
   "src/screens/FinalScreen.jsx": {
-    "mtime": 1784537067.1600754,
-    "seen": 1793059921.847215,
-    "ast_hash": "7ffb13dffb0bb2fb79270d48d298a900",
-    "semantic_hash": "7ffb13dffb0bb2fb79270d48d298a900"
+    "mtime": 1798642639.9487364,
+    "seen": 1798642735.9908938,
+    "ast_hash": "8d3ec19e4ae17ae8f18624e6b09ab836",
+    "semantic_hash": ""
   },
   "src/screens/HealthCheckScreen.jsx": {
-    "mtime": 1788372585.3613312,
-    "seen": 1793059921.8472188,
-    "ast_hash": "513862510ef1bd9ed2e767c991e757e9",
-    "semantic_hash": "513862510ef1bd9ed2e767c991e757e9"
+    "mtime": 1798643345.1890059,
+    "seen": 1798643415.2976966,
+    "ast_hash": "23d86eef40c502642aadb4e06e99f122",
+    "semantic_hash": ""
   },
   "src/screens/LandingScreen.jsx": {
-    "mtime": 1784701066.7905686,
-    "seen": 1793059921.8472228,
-    "ast_hash": "3ca42411838c409bb1443a17dc5f0bbf",
-    "semantic_hash": "3ca42411838c409bb1443a17dc5f0bbf"
-  },
-  "src/screens/ModeSelectionScreen.jsx": {
-    "mtime": 1784539066.939314,
-    "seen": 1793059921.8472273,
-    "ast_hash": "a8761e6261bc8ca214fbb3cfc5d45395",
-    "semantic_hash": "a8761e6261bc8ca214fbb3cfc5d45395"
+    "mtime": 1798642639.9157681,
+    "seen": 1798642735.9909003,
+    "ast_hash": "34a205ba19263bf54a039ae05baca0e2",
+    "semantic_hash": ""
   },
   "src/screens/SummaryScreen.jsx": {
-    "mtime": 1788369441.9334197,
-    "seen": 1793059921.8472314,
-    "ast_hash": "540f79077446f8cd13c8eae6bafeccfa",
-    "semantic_hash": "540f79077446f8cd13c8eae6bafeccfa"
+    "mtime": 1798643345.1916008,
+    "seen": 1798643415.2976997,
+    "ast_hash": "f8d060c6cec2052f0bf6f3f7788505b9",
+    "semantic_hash": ""
   },
   "src/services/sensorService.js": {
-    "mtime": 1788396965.1592393,
-    "seen": 1793059921.8472357,
-    "ast_hash": "acc290bbcdb824c52c7fde03d4a48895",
-    "semantic_hash": "acc290bbcdb824c52c7fde03d4a48895"
+    "mtime": 1798641029.1306717,
+    "seen": 1798641856.3103492,
+    "ast_hash": "318568f7d14059cc58ffca6a0765a952",
+    "semantic_hash": ""
   },
   "src/services/supabaseClient.js": {
     "mtime": 1788170569.6763964,
@@ -132,10 +90,10 @@
     "semantic_hash": "cdff84f97404b1a2b25e85b294378746"
   },
   "tailwind.config.js": {
-    "mtime": 1783942664.573127,
-    "seen": 1793059921.847247,
-    "ast_hash": "84eb1db031d6afb041f7bf7965667a6e",
-    "semantic_hash": "84eb1db031d6afb041f7bf7965667a6e"
+    "mtime": 1798642639.8851013,
+    "seen": 1798642735.990918,
+    "ast_hash": "a5b5e2e23171bdc75a067e8fe96564f7",
+    "semantic_hash": ""
   },
   "temp_index_repo.js": {
     "mtime": 1793057730.2953858,
@@ -144,10 +102,10 @@
     "semantic_hash": "58e54440cefa773eb8ed757c600f81e0"
   },
   "vite.config.js": {
-    "mtime": 1788369444.0559795,
-    "seen": 1793059921.8472552,
-    "ast_hash": "b69b15b0891e877b5b67d125377575f5",
-    "semantic_hash": "b69b15b0891e877b5b67d125377575f5"
+    "mtime": 1798641031.456132,
+    "seen": 1798641856.3103778,
+    "ast_hash": "cf504bf23865bce1096a82ac2163b869",
+    "semantic_hash": ""
   },
   "src/assets/tutorials/pointup.mp4": {
     "mtime": 1784688780.7642815,
@@ -178,5 +136,227 @@
     "seen": 1793059921.8472755,
     "ast_hash": "382947f1fd847d822126b8786b43ddeb",
     "semantic_hash": "382947f1fd847d822126b8786b43ddeb"
+  },
+  "scripts/fetch-gesture-model.mjs": {
+    "mtime": 1798641171.965221,
+    "seen": 1798641856.3102136,
+    "ast_hash": "2fd264e17b3eb0142cabc7a228c9daf9",
+    "semantic_hash": ""
+  },
+  "src/components/IdleGuard.jsx": {
+    "mtime": 1798642639.8916829,
+    "seen": 1798642735.9908407,
+    "ast_hash": "bdb0777b5c6d929f9359f2a924348dfd",
+    "semantic_hash": ""
+  },
+  "src/components/MeasurementStage.jsx": {
+    "mtime": 1798643345.194626,
+    "seen": 1798643415.2976668,
+    "ast_hash": "66cf9feb3ae1ab2930729882ba98fef9",
+    "semantic_hash": ""
+  },
+  "src/components/Overlay.jsx": {
+    "mtime": 1798642722.2362177,
+    "seen": 1798642735.9908473,
+    "ast_hash": "07e52451993e98c0afa7671bd017c019",
+    "semantic_hash": ""
+  },
+  "src/components/PulseMark.jsx": {
+    "mtime": 1798642639.892682,
+    "seen": 1798642735.9908512,
+    "ast_hash": "bcfd35cf20ac5462e39956348ec8b63e",
+    "semantic_hash": ""
+  },
+  "src/gestures/GestureCamera.jsx": {
+    "mtime": 1798641695.0485117,
+    "seen": 1798641856.3102875,
+    "ast_hash": "5f7f0793269079204b472f076e4090d5",
+    "semantic_hash": ""
+  },
+  "src/gestures/GestureDock.jsx": {
+    "mtime": 1798642722.2037868,
+    "seen": 1798642735.9908626,
+    "ast_hash": "2a6f1399302a80b184dbe5fdf7b1254c",
+    "semantic_hash": ""
+  },
+  "src/gestures/GestureIcon.jsx": {
+    "mtime": 1798641296.4418972,
+    "seen": 1798641856.3102953,
+    "ast_hash": "fc14efa0ef8bdc8f4e93b65764104a66",
+    "semantic_hash": ""
+  },
+  "src/gestures/gestureStore.js": {
+    "mtime": 1798641296.4368882,
+    "seen": 1798641856.3102987,
+    "ast_hash": "1c5cd32c6da40238d9ec250db28764fe",
+    "semantic_hash": ""
+  },
+  "src/gestures/interpreter.js": {
+    "mtime": 1798641695.04525,
+    "seen": 1798641856.3103025,
+    "ast_hash": "df3ae53aafe8d247279a8e57268cbf9f",
+    "semantic_hash": ""
+  },
+  "src/lib/sensors.js": {
+    "mtime": 1798643345.1859198,
+    "seen": 1798643415.2976894,
+    "ast_hash": "af8a2adcd4c2d97394f6f5b4cdb72939",
+    "semantic_hash": ""
+  },
+  "src/lib/vitals.js": {
+    "mtime": 1798641412.9691124,
+    "seen": 1798641856.3103094,
+    "ast_hash": "afa77898440858ef3241eda2b0ac2918",
+    "semantic_hash": ""
+  },
+  "src/services/voiceService.js": {
+    "mtime": 1798641029.259632,
+    "seen": 1798641856.3103583,
+    "ast_hash": "2cc373592f8bce5214668201f9697ade",
+    "semantic_hash": ""
+  },
+  "tests/interpreter.test.js": {
+    "mtime": 1798641695.2109058,
+    "seen": 1798641856.3103704,
+    "ast_hash": "d09d6cc7e4dda0650fd4d65294eabef6",
+    "semantic_hash": ""
+  },
+  "tests/vitals.test.js": {
+    "mtime": 1798641412.9792278,
+    "seen": 1798641856.3103743,
+    "ast_hash": "08e12e58b24a21e40db9d91929e187d4",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1793056530.4751205,
+    "seen": 1798641856.3103814,
+    "ast_hash": "54f1f22bf8803d24d322d27be402529d",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1798643016.0913107,
+    "seen": 1798643209.6308057,
+    "ast_hash": "c614cfa4bba66666d5928d327a07fd99",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1798641172.0938942,
+    "seen": 1798641856.3103888,
+    "ast_hash": "4628f301b215b1df03f5488d846fdc72",
+    "semantic_hash": ""
+  },
+  "src/Docs/01MasterPlan.md": {
+    "mtime": 1784530998.4963312,
+    "seen": 1798641856.3103924,
+    "ast_hash": "4a24c159842d0d7a94359f2f70a62b80",
+    "semantic_hash": ""
+  },
+  "src/Docs/ContextProgress.md": {
+    "mtime": 1784537066.9285865,
+    "seen": 1798641856.3103957,
+    "ast_hash": "3e83c2a71d817dfa0140ad17538b7331",
+    "semantic_hash": ""
+  },
+  "src/Docs/ProgressContext.md": {
+    "mtime": 1784530936.066019,
+    "seen": 1798641856.310399,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "test_serialport.txt": {
+    "mtime": 1793057768.5591428,
+    "seen": 1798641856.3104024,
+    "ast_hash": "65d461618ab60869380370222ff5bb88",
+    "semantic_hash": ""
+  },
+  "public/favicon.svg": {
+    "mtime": 1783942020.7766452,
+    "seen": 1798641856.3104057,
+    "ast_hash": "7e840862161341271697daa99a40d76b",
+    "semantic_hash": ""
+  },
+  "public/icons.svg": {
+    "mtime": 1783942020.79995,
+    "seen": 1798641856.3104086,
+    "ast_hash": "3b4fcfcf393eca4d264dca4a4663bc37",
+    "semantic_hash": ""
+  },
+  "src/assets/hero.png": {
+    "mtime": 1783942020.7448802,
+    "seen": 1798641856.3104115,
+    "ast_hash": "aead493361b27e7510691c5d7072dfc1",
+    "semantic_hash": ""
+  },
+  "src/assets/logoVistra.png": {
+    "mtime": 1784790254.4712243,
+    "seen": 1798641856.3104146,
+    "ast_hash": "f648078d3b6be6beed397c0cae1e1b79",
+    "semantic_hash": ""
+  },
+  "src/assets/react.svg": {
+    "mtime": 1783942020.825395,
+    "seen": 1798641856.310418,
+    "ast_hash": "f0402b67b6ce880f65666bb49e841696",
+    "semantic_hash": ""
+  },
+  "src/assets/vite.svg": {
+    "mtime": 1783942020.8428984,
+    "seen": 1798641856.3104212,
+    "ast_hash": "9960a24288958394ac50e57ff638b036",
+    "semantic_hash": ""
+  },
+  "src/components/AmbientBackground.jsx": {
+    "mtime": 1798642722.0002131,
+    "seen": 1798642735.9908323,
+    "ast_hash": "1be65f78f00c2fab28f5a38db2ec6537",
+    "semantic_hash": ""
+  },
+  "src/gestures/CameraBar.jsx": {
+    "mtime": 1798642722.2672408,
+    "seen": 1798642735.9908547,
+    "ast_hash": "44e6d1206d61ff135fe7013f29985c17",
+    "semantic_hash": ""
+  },
+  "src/components/GuideStage.jsx": {
+    "mtime": 1798642961.9936163,
+    "seen": 1798643209.6307123,
+    "ast_hash": "a8b6f3f1d707426adb07934ea8eda7f0",
+    "semantic_hash": ""
+  },
+  "src/components/SensorDemo.jsx": {
+    "mtime": 1798642961.9144466,
+    "seen": 1798643209.6307278,
+    "ast_hash": "3246b04c9c057fd276ce0f229f2ec7f9",
+    "semantic_hash": ""
+  },
+  "src/lib/guide.js": {
+    "mtime": 1798642961.661871,
+    "seen": 1798643209.6307504,
+    "ast_hash": "2a8657a8458a06ee2bebb18ebf7831e2",
+    "semantic_hash": ""
+  },
+  "tests/guide.test.js": {
+    "mtime": 1798642961.754213,
+    "seen": 1798643209.6307905,
+    "ast_hash": "c05e13fbe1031ea4ee9acbab84757415",
+    "semantic_hash": ""
+  },
+  "src/components/SensorIcons.jsx": {
+    "mtime": 1798643344.6906507,
+    "seen": 1798643415.2976754,
+    "ast_hash": "fe11058ac00898924935c85b7ece6e03",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1793052411.0570285,
+    "seen": 1798641856.31045,
+    "ast_hash": "5cac9d780be849ce12f08c0dd75d652e",
+    "semantic_hash": ""
+  },
+  "server/package-lock.json": {
+    "mtime": 1788369220.140412,
+    "seen": 1798641856.3104541,
+    "ast_hash": "4eef880bc405dfe9ee904d3f1114aa44",
+    "semantic_hash": ""
   }
 }

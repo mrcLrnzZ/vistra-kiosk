@@ -40,7 +40,41 @@ let isConnected = false;
 let connectionError = null;
 
 // Mutex: only one sensor command at a time
-let activeMeasurement = null; // { command, sseRes, timeoutId }
+let activeMeasurement = null; // { command, sseRes, timeoutId, firstReplyId }
+
+const MEASUREMENT_TIMEOUT_MS = 60000;
+
+// Firmware without a command stays silent. Sensors listed here are reported as
+// "not_installed" when nothing comes back in time, instead of after a full minute.
+const FIRST_REPLY_TIMEOUT_MS = { WEIGHT: 6000 };
+
+// "type" values the firmware may use for each command
+const REPLY_TYPES = {
+  HEIGHT: ['height'],
+  WEIGHT: ['weight'],
+  TEMP: ['temp', 'temperature'],
+  HEART: ['heart', 'heart_rate', 'heartrate', 'spo2'],
+};
+
+// A cancelled measurement can still report late. Without this check, a late
+// height would be delivered as the answer to the next command.
+function belongsToOtherCommand(data, command) {
+  if (typeof data.type !== 'string') return false;
+  const type = data.type.toLowerCase();
+  return Object.entries(REPLY_TYPES).some(
+    ([other, types]) => other !== command && types.includes(type)
+  );
+}
+
+function finishMeasurement(data) {
+  if (!activeMeasurement) return;
+  const { sseRes, timeoutId, firstReplyId } = activeMeasurement;
+  activeMeasurement = null;
+  clearTimeout(timeoutId);
+  clearTimeout(firstReplyId);
+  sendSSE(sseRes, 'done', data);
+  sseRes.end();
+}
 
 function connectArduino() {
   if (serialPort && serialPort.isOpen) return;
@@ -73,6 +107,7 @@ function connectArduino() {
     serialPort.on('close', () => {
       console.warn('[Serial] Port closed.');
       isConnected = false;
+      finishMeasurement({ status: 'disconnected' });
       scheduleReconnect();
     });
 
@@ -102,6 +137,13 @@ function connectArduino() {
         return;
       }
 
+      if (data === null || typeof data !== 'object') return;
+      if (belongsToOtherCommand(data, activeMeasurement.command)) {
+        console.log(`[Arduino] Ignored late ${data.type} reply during ${activeMeasurement.command}`);
+        return;
+      }
+      clearTimeout(activeMeasurement.firstReplyId);
+
       // Send SSE event to the client
       sendSSE(activeMeasurement.sseRes, 'status', data);
 
@@ -115,13 +157,7 @@ function connectArduino() {
       ].includes(data.status);
 
       if (terminalSuccess || terminalError) {
-        // Clear timeout and release the lock
-        if (activeMeasurement.timeoutId) {
-          clearTimeout(activeMeasurement.timeoutId);
-        }
-        sendSSE(activeMeasurement.sseRes, 'done', data);
-        activeMeasurement.sseRes.end();
-        activeMeasurement = null;
+        finishMeasurement(data);
       }
     });
 
@@ -171,7 +207,7 @@ app.get('/api/sensor/:command', (req, res) => {
   const command = req.params.command.toUpperCase();
 
   // Validate command
-  const validCommands = ['HEIGHT', 'TEMP', 'HEART', 'STATUS'];
+  const validCommands = ['HEIGHT', 'WEIGHT', 'TEMP', 'HEART', 'STATUS'];
   if (!validCommands.includes(command)) {
     return res.status(400).json({ error: `Invalid command: ${command}` });
   }
@@ -204,25 +240,30 @@ app.get('/api/sensor/:command', (req, res) => {
   // Send initial connection event
   sendSSE(res, 'connected', { command, timestamp: Date.now() });
 
-  // Set a timeout (60 seconds max per measurement)
+  const type = command.toLowerCase();
+
+  // Overall limit per measurement
   const timeoutId = setTimeout(() => {
     console.warn(`[Sensor] Timeout for command: ${command}`);
-    sendSSE(res, 'status', { type: command.toLowerCase(), status: 'timeout' });
-    sendSSE(res, 'done', { type: command.toLowerCase(), status: 'timeout' });
-    res.end();
-    activeMeasurement = null;
-  }, 60000);
+    finishMeasurement({ type, status: 'timeout' });
+  }, MEASUREMENT_TIMEOUT_MS);
+
+  const firstReplyId = FIRST_REPLY_TIMEOUT_MS[command]
+    ? setTimeout(() => {
+        console.warn(`[Sensor] No reply to ${command}; treating it as not installed`);
+        finishMeasurement({ type, status: 'not_installed' });
+      }, FIRST_REPLY_TIMEOUT_MS[command])
+    : null;
 
   // Acquire the lock
-  activeMeasurement = { command, sseRes: res, timeoutId };
+  activeMeasurement = { command, sseRes: res, timeoutId, firstReplyId };
 
   // Handle client disconnect
   req.on('close', () => {
     console.log(`[SSE] Client disconnected during ${command}`);
     if (activeMeasurement && activeMeasurement.sseRes === res) {
-      if (activeMeasurement.timeoutId) {
-        clearTimeout(activeMeasurement.timeoutId);
-      }
+      clearTimeout(activeMeasurement.timeoutId);
+      clearTimeout(activeMeasurement.firstReplyId);
       activeMeasurement = null;
     }
   });
@@ -231,19 +272,8 @@ app.get('/api/sensor/:command', (req, res) => {
   serialPort.write(`${command}\n`, (err) => {
     if (err) {
       console.error(`[Serial] Write error:`, err.message);
-      sendSSE(res, 'status', {
-        type: command.toLowerCase(),
-        status: 'sensor_error',
-        message: err.message,
-      });
-      sendSSE(res, 'done', {
-        type: command.toLowerCase(),
-        status: 'sensor_error',
-      });
-      res.end();
       if (activeMeasurement && activeMeasurement.sseRes === res) {
-        clearTimeout(activeMeasurement.timeoutId);
-        activeMeasurement = null;
+        finishMeasurement({ type, status: 'sensor_error' });
       }
     } else {
       console.log(`[Serial] Sent command: ${command}`);
@@ -254,7 +284,8 @@ app.get('/api/sensor/:command', (req, res) => {
 // ---------------------------------------------------------------------------
 // Start
 // ---------------------------------------------------------------------------
-app.listen(PORT, () => {
+// Loopback only: readings must not be reachable from the school network.
+app.listen(PORT, '127.0.0.1', () => {
   console.log(`\n========================================`);
   console.log(`  VISTRA Sensor Bridge Server`);
   console.log(`  http://localhost:${PORT}`);

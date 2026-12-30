@@ -1,0 +1,51 @@
+/* One loop per step. Every element rests in its finished pose, so with reduced
+   motion the picture still shows what to do. */
+.demo * { animation-duration: 4s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+
+.demo-cap-arm { transform: rotate(-70deg); animation-name: demo-cap; }
+.demo-walk { animation-name: demo-walk; }
+.demo-step-up { animation-name: demo-step-up; }
+.demo-bob { animation-name: demo-bob; }
+.demo-bag { animation-name: demo-bag; }
+.demo-bag-arm { transform: rotate(-6deg); animation-name: demo-bag-arm; }
+.demo-line { stroke-dasharray: 1; animation-name: demo-line; }
+.demo-needle { transform: rotate(18deg); animation-name: demo-needle; }
+.demo-hand-up { animation-name: demo-hand-up; }
+.demo-finger { animation-name: demo-finger; }
+.demo-point { animation-name: demo-point; animation-duration: 1.3s; }
+.demo-breathe { animation-name: demo-breathe; }
+.demo-pulse { animation-name: demo-pulse; animation-duration: 1s; }
+.demo-ring { animation-name: demo-ring; animation-duration: 2s; animation-timing-function: ease-out; }
+.demo-late { animation-delay: 1s; }
+.demo-appear { animation-name: demo-appear; }
+
+@keyframes demo-cap { 0%, 20% { transform: rotate(-150deg); } 65%, 100% { transform: rotate(-70deg); } }
+@keyframes demo-walk { 0%, 5% { transform: translateX(-290px); } 60%, 100% { transform: translateX(0); } }
+@keyframes demo-step-up {
+  0%, 5% { transform: translate(-250px, 34px); }
+  40% { transform: translate(-120px, 34px); }
+  55% { transform: translate(-50px, -14px); }
+  68%, 100% { transform: translate(0, 0); }
+}
+@keyframes demo-bob { 0%, 15%, 30%, 45%, 60%, 100% { transform: translateY(0); } 8%, 23%, 38%, 53% { transform: translateY(-9px); } }
+@keyframes demo-bag { 0%, 20% { transform: translate(-62px, -92px); } 60%, 100% { transform: translate(0, 0); } }
+@keyframes demo-bag-arm { 0%, 20% { transform: rotate(-24deg); } 50% { transform: rotate(-38deg); } 75%, 100% { transform: rotate(-6deg); } }
+@keyframes demo-line { 0%, 10% { stroke-dashoffset: 1; } 65%, 100% { stroke-dashoffset: 0; } }
+@keyframes demo-needle {
+  0% { transform: rotate(-70deg); } 20% { transform: rotate(46deg); } 35% { transform: rotate(2deg); }
+  50% { transform: rotate(26deg); } 65%, 100% { transform: rotate(18deg); }
+}
+@keyframes demo-hand-up { 0%, 10% { transform: translateY(210px); } 60%, 100% { transform: translateY(0); } }
+@keyframes demo-finger { 0%, 10% { transform: translate(110px, -120px); } 45% { transform: translate(0, -60px); } 65%, 100% { transform: translate(0, 0); } }
+@keyframes demo-point { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+@keyframes demo-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+@keyframes demo-pulse { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.18); } }
+@keyframes demo-ring { 0% { transform: scale(0.45); opacity: 0; } 30% { opacity: 0.8; } 100% { transform: scale(1.25); opacity: 0; } }
+@keyframes demo-appear { 0%, 62% { opacity: 0; transform: scale(0.5); } 72%, 100% { opacity: 1; transform: scale(1); } }
+
+.demo-watch { transform-origin: left; animation: demo-watch linear both; }
+@keyframes demo-watch { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .demo * { animation: none; }
+}

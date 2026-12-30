@@ -1,191 +1,57 @@
-/**
- * Voice Instruction Service
- * Wraps the Web Speech API (SpeechSynthesis) for kiosk voice guidance.
- * Provides play, stop, replay, and mute functionality.
- */
+// Spoken guidance through the browser's speech synthesis.
 
-let isMuted = false;
-let voiceReady = false;
-let preferredVoice = null;
-let currentLang = 'en-US';
+import { useSyncExternalStore } from 'react';
 
-// Voice configuration constants
-const VOICE_CONFIG = {
-  rate: 0.85,        // Slower for clarity
-  pitch: 1.0,        // Natural pitch
-  volume: 1.0,       // Full volume (controlled by mute)
-  lang: 'en-US',     // US English (default, can be changed via setLanguage)
-}; 
+let muted = false;
+let voice = null;
+let lastText = '';
+const listeners = new Set();
 
-/**
- * Initialize the speech synthesis and select the best available voice.
- * Call once on app startup.
- */
+const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined;
+
+/** Pick a US English voice, preferring one installed locally so it works offline. */
 export function initVoiceService() {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    console.warn('[VoiceService] Speech Synthesis API not supported');
-    return false;
-  }
-
-  const loadVoices = () => {
-    const voices = window.speechSynthesis.getVoices();
-    if (voices.length === 0) return false;
-
-    // Prefer a natural-sounding US English voice
-    const preferred = voices.find(v => 
-      v.lang.startsWith('en-US') && 
-      (v.name.includes('Google') || v.name.includes('Microsoft') || v.name.includes('Natural'))
-    ) || voices.find(v => v.lang.startsWith('en-US')) || voices[0];
-
-    preferredVoice = preferred;
-    voiceReady = true;
-    console.log('[VoiceService] Voice selected:', preferredVoice.name, preferredVoice.lang);
-    return true;
+  if (!synth) return;
+  const pick = () => {
+    const english = synth.getVoices().filter((v) => v.lang.startsWith('en-US'));
+    voice = english.find((v) => v.localService) ?? english[0] ?? null;
   };
-
-  // Voices might load asynchronously
-  if (!loadVoices()) {
-    window.speechSynthesis.onvoiceschanged = () => {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = null;
-    };
-  }
-
-  return true;
+  pick();
+  synth.onvoiceschanged = pick;
 }
 
-/**
- * Speak a text instruction.
- * Stops any currently playing utterance before starting the new one.
- * @param {string} text - The text to speak
- * @param {object} options - Optional overrides for rate, pitch, volume
- * @returns {Promise<void>} Resolves when speech finishes or is interrupted
- */
-export function speak(text, options = {}) {
+/** Speak, replacing anything already playing. Resolves when finished or cut off. */
+export function speak(text) {
+  lastText = text;
+  if (!synth || muted) return Promise.resolve();
+  synth.cancel();
   return new Promise((resolve) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      console.warn('[VoiceService] Speech Synthesis API not available');
-      resolve();
-      return;
-    }
-
-    if (isMuted) {
-      console.log('[VoiceService] Muted, skipping:', text);
-      resolve();
-      return;
-    }
-
-    // Stop any current speech
-    stop();
-
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = options.rate ?? VOICE_CONFIG.rate;
-    utterance.pitch = options.pitch ?? VOICE_CONFIG.pitch;
-    utterance.volume = isMuted ? 0 : (options.volume ?? VOICE_CONFIG.volume);
-    utterance.lang = options.lang ?? currentLang;
-
-    if (preferredVoice) {
-      utterance.voice = preferredVoice;
-    }
-
-    utterance.onend = () => {
-      resolve();
-    };
-
-    utterance.onerror = (event) => {
-      // Ignore 'interrupted' errors (caused by calling stop())
-      if (event.error !== 'interrupted' && event.error !== 'canceled') {
-        console.error('[VoiceService] Speech error:', event.error);
-      }
-      resolve();
-    };
-
-    window.speechSynthesis.speak(utterance);
+    utterance.rate = 0.9;
+    utterance.lang = 'en-US';
+    if (voice) utterance.voice = voice;
+    utterance.onend = resolve;
+    utterance.onerror = resolve;
+    synth.speak(utterance);
   });
 }
 
-/**
- * Stop any currently playing speech immediately.
- */
-export function stop() {
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
+export const stopSpeaking = () => synth?.cancel();
+
+export function replay() {
+  if (muted) setMuted(false);
+  if (lastText) speak(lastText);
 }
 
-/**
- * Toggle mute state.
- * @param {boolean} muted - Optional explicit mute state
- * @returns {boolean} New mute state
- */
-/**
- * Set the voice language.
- * @param {string} lang - Language code (e.g., 'en-US', 'es-ES', 'fr-FR')
- */
-export function setLanguage(lang) {
-  if (typeof lang === 'string' && lang.length > 0) {
-    currentLang = lang;
-    console.log('[VoiceService] Language set to:', currentLang);
-  }
+export function setMuted(next) {
+  muted = next;
+  if (muted) stopSpeaking();
+  listeners.forEach((listener) => listener());
 }
+export const toggleMuted = () => setMuted(!muted);
 
-/**
- * Get the current voice language.
- * @returns {string}
- */
-export function getLanguage() {
-  return currentLang;
-}
-
-export function setMuted(muted) {
-  if (typeof muted === 'boolean') {
-    isMuted = muted;
-  } else {
-    isMuted = !isMuted;
-  }
-
-  // If muting, stop current speech
-  if (isMuted) {
-    stop();
-  }
-
-  console.log('[VoiceService] Mute:', isMuted);
-  return isMuted;
-}
-
-/**
- * Get current mute state.
- * @returns {boolean}
- */
-export function getMuted() {
-  return isMuted;
-}
-
-/**
- * Replay the last spoken instruction (if any).
- * Note: This requires the caller to track the last instruction text.
- * @param {string} text - The text to replay
- * @param {object} options - Optional voice config overrides
- */
-export function replay(text, options = {}) {
-  return speak(text, options);
-}
-
-/**
- * Check if speech synthesis is currently speaking.
- * @returns {boolean}
- */
-export function isSpeaking() {
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    return window.speechSynthesis.speaking;
-  }
-  return false;
-}
-
-/**
- * Check if the voice service is ready (voices loaded).
- * @returns {boolean}
- */
-export function isReady() {
-  return voiceReady;
-}
+const subscribe = (listener) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+export const useMuted = () => useSyncExternalStore(subscribe, () => muted);
